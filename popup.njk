@@ -1,0 +1,36 @@
+<div class="container component" data-component-id="{{ componentId }}">
+  <section class="py-5-nav">
+    <div id="popup-overlay" style="display: none;">
+      <div id="popup-content">
+        <img id="popup-image" src="https://i.ibb.co/xvLjtMc/Boosting.png" alt="Popup Image">
+        <div id="popup-text">
+          <h3>{{ properties.title }}</h3>
+          <p>{{ properties.text }}</p>
+          {% if properties.cta and properties.cta_text %}
+            <a href="{{ properties.cta }}" class="popup-btn" onclick="closePopup(event)">
+              {{ properties.cta_text }}
+            </a>
+          {% endif %}
+        </div>
+        <button id="popup-close" onclick="document.getElementById('popup-overlay').style.display='none'">
+          &times;
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const popup = document.getElementById("popup-overlay");
+    if (popup) {
+      popup.style.display = "flex";
+    }
+  });
+
+  function closePopup(event) {
+    event.preventDefault();
+    document.getElementById("popup-overlay").style.display = "none";
+    window.location.href = event.currentTarget.getAttribute("href");
+  }
+</script>
